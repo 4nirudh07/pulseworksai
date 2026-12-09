@@ -1,0 +1,15 @@
+{
+  message: 'Starting Pulseworks AI SECE backend',
+  level: 'info',
+  timestamp: '2026-12-08T05:10:06.754Z'
+}
+{
+  message: 'MongoDB Connected',
+  level: 'info',
+  timestamp: '2026-12-08T05:10:06.814Z'
+}
+{
+  message: 'API running at http://localhost:3000',
+  level: 'info',
+  timestamp: '2026-12-08T05:10:06.823Z'
+}
