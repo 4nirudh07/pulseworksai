@@ -1,17 +1,17 @@
-FROM node:26-alpine AS builder
+FROM node:20-alpine AS builder
 
-WORKDIR ./app
+WORKDIR /app
 
-COPY package.json package-lock.json .
-
-RUN npm install
+COPY package*.json ./
+RUN npm ci
 
 COPY . .
+RUN npm run build
 
-CMD npm run builder
-
-FROM nginx:alpine
+FROM nginx:1.27-alpine AS runtime
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

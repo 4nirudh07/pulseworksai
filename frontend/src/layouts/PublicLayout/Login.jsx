@@ -1,8 +1,9 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useLocation, useNavigate } from "react-router";
+import { API_BASE_URL } from "../../api";
 
-const API_URL = "http://localhost:3000/api/auth/login";
+const API_URL = `${API_BASE_URL}/api/auth/login`;
 
 const Login = ({ onLogin }) => {
   const navigate = useNavigate();

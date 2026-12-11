@@ -7,6 +7,7 @@ const taskSchema = z.object({
   description: z.string(),
   status: z.enum(["todo", "in-progress", "done"]),
   owner: z.string(),
+  attachments: z.any().optional(),
 });
 
 const TaskForm = ({ task, onSubmit, onCancel }) => {
@@ -75,6 +76,21 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
             rows={4}
             className="mt-1.5 w-full rounded border border-slate-300 px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-[#315b8e] focus:ring-2 focus:ring-blue-100"
           />
+        </label>
+
+        <label className="block text-xs font-medium text-slate-600 sm:col-span-2">
+          Attachments (up to 5 files, 10 MB each)
+          <input
+            {...register("attachments")}
+            type="file"
+            multiple
+            className="mt-1.5 block w-full text-sm text-slate-600 file:mr-3 file:rounded file:border-0 file:bg-[#e6edf6] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#203f68]"
+          />
+          {task?.attachments?.length > 0 && (
+            <span className="mt-1 block text-xs text-slate-500">
+              New files will be added to the existing attachments.
+            </span>
+          )}
         </label>
       </div>
 

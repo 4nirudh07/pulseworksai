@@ -1,8 +1,9 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router";
+import { API_BASE_URL } from "../../api";
 
-const API_URL = "http://localhost:3000/api/auth/register";
+const API_URL = `${API_BASE_URL}/api/auth/register`;
 
 const Signup = () => {
   const navigate = useNavigate();

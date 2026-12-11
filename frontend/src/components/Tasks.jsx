@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import TaskForm from "./TaskForm";
-import api from "../api";
+import api, { API_BASE_URL } from "../api";
 
-const API_URL = "http://localhost:3000/api/tasks";
+const API_URL = `${API_BASE_URL}/api/tasks`;
 
 const normalizeStatus = (status = "") =>
   status.toLowerCase().replace(/[\s_-]/g, "");
@@ -50,12 +50,20 @@ const Tasks = () => {
 
   const handleSave = async (formData) => {
     setError("");
+    const payload = new FormData();
+    payload.append("title", formData.title);
+    payload.append("description", formData.description);
+    payload.append("status", formData.status);
+    payload.append("owner", formData.owner);
+    for (const file of formData.attachments ?? []) {
+      payload.append("attachments", file);
+    }
 
     try {
       if (editingTask) {
         const { data } = await api.put(
           `${API_URL}/${getTaskId(editingTask)}`,
-          formData
+          payload
         );
         const updatedTask = data.task ?? data;
 
@@ -65,7 +73,7 @@ const Tasks = () => {
           )
         );
       } else {
-        const { data } = await api.post(API_URL, formData);
+        const { data } = await api.post(API_URL, payload);
         setTasks((currentTasks) => [...currentTasks, data]);
       }
 

@@ -1,13 +1,22 @@
-FROM node:20-alpine
+FROM node:20-alpine AS dependencies
 
 WORKDIR /app
 
 COPY package*.json ./
+RUN npm ci --omit=dev
 
-RUN npm install
+FROM node:20-alpine AS runtime
 
-COPY . .
+ENV NODE_ENV=production
+WORKDIR /app
 
-EXPOSE 3987
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY src ./src
+COPY package*.json ./
 
-CMD ["npm", "start"]
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+USER appuser
+
+EXPOSE 3000
+
+CMD ["node", "src/server.js"]
