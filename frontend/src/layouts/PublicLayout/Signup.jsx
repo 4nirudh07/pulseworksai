@@ -1,9 +1,7 @@
-import { useState } from "react";
-import axios from "axios";
-import { Link, useNavigate } from "react-router";
-import { API_BASE_URL } from "../../api";
 
-const API_URL = `${API_BASE_URL}/api/auth/register`;
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import api from "../../api";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -15,6 +13,7 @@ const Signup = () => {
     setError("");
 
     const formData = new FormData(event.currentTarget);
+
     const name = formData.get("name");
     const email = formData.get("email");
     const password = formData.get("password");
@@ -26,16 +25,24 @@ const Signup = () => {
     }
 
     setIsSubmitting(true);
+
     try {
-      await axios.post(API_URL, { name, email, password });
+      await api.post("/auth/signup", {
+        name,
+        email,
+        password,
+      });
+
       navigate("/login", {
         replace: true,
-        state: { message: "Account created. You can now sign in." },
+        state: {
+          message: "Account created. You can now sign in.",
+        },
       });
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ??
-          "Unable to create your account. Check that the API server is running."
+        requestError.response?.data?.message ||
+        "Unable to create your account. Check that the API server is running."
       );
     } finally {
       setIsSubmitting(false);
@@ -44,17 +51,23 @@ const Signup = () => {
 
   return (
     <section className="w-full max-w-md rounded-2xl border border-stone-200 bg-[#fffdf8] p-6 shadow-[0_18px_50px_-24px_rgba(68,64,60,0.28)] sm:p-8">
+
       <div className="mb-6">
         <p className="mb-1 text-xs font-medium uppercase tracking-[0.14em] text-stone-500">
           Get started
         </p>
-        <h1 className="text-2xl font-semibold text-[#292524]">Create account</h1>
+
+        <h1 className="text-2xl font-semibold text-[#292524]">
+          Create account
+        </h1>
+
         <p className="mt-1.5 text-sm text-stone-600">
           Sign up to get started with PulseWorks.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+
         <label className="block text-xs font-medium text-stone-700">
           Name
           <input
@@ -105,7 +118,10 @@ const Signup = () => {
         </label>
 
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          <p
+            role="alert"
+            className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+          >
             {error}
           </p>
         )}
@@ -117,6 +133,7 @@ const Signup = () => {
         >
           {isSubmitting ? "Creating account..." : "Create account"}
         </button>
+
       </form>
 
       <p className="mt-6 text-center text-sm text-stone-600">
@@ -128,6 +145,7 @@ const Signup = () => {
           Sign in
         </Link>
       </p>
+
     </section>
   );
 };
