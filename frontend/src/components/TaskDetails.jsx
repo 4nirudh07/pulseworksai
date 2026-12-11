@@ -27,7 +27,7 @@ const TaskDetailPage = () => {
     useEffect(() => {
         let ignore = false;
 
-        api.get(`/api/tasks/${id}`)
+        api.get(`/tasks/${id}`)
             .then((res) => {
                 if (!ignore) {
                     setTask(res.data);
@@ -64,7 +64,7 @@ const TaskDetailPage = () => {
         setAnalysis("");
 
         try {
-            const res = await api.post(`/api/ai/analyse/${id}`, {
+            const res = await api.post(`/ai/analyse/${id}`, {
                 prompt: prompt.trim()
             });
 

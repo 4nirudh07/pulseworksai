@@ -35,7 +35,7 @@ const Workspaces = () => {
     let ignore = false;
 
     api
-      .get("/api/workspaces")
+      .get("/workspaces")
       .then(({ data }) => {
         if (!ignore) {
           setWorkspaces(data.workspaces ?? []);
@@ -68,7 +68,7 @@ const Workspaces = () => {
   const handleCreate = async (formData) => {
     setError("");
     try {
-      const { data } = await api.post("/api/workspaces/add", {
+      const { data } = await api.post("/workspaces/add", {
         name: formData.name,
       });
       if (data.workspace) {

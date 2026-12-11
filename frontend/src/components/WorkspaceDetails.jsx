@@ -47,7 +47,7 @@ const WorkspaceDetails = () => {
   });
 
   const loadWorkspace = useCallback(async () => {
-    const { data } = await api.get(`/api/workspaces/${workspaceId}`);
+    const { data } = await api.get(`/workspaces/${workspaceId}`);
     setWorkspace(data.workspace ?? null);
     setMembers(data.members ?? []);
     setCanManageMembers(Boolean(data.canManageMembers));
@@ -57,7 +57,7 @@ const WorkspaceDetails = () => {
     let ignore = false;
 
     api
-      .get(`/api/workspaces/${workspaceId}`)
+      .get(`/workspaces/${workspaceId}`)
       .then(({ data }) => {
         if (!ignore) {
           setWorkspace(data.workspace ?? null);
@@ -88,7 +88,7 @@ const WorkspaceDetails = () => {
     setMemberError("");
     setMemberMessage("");
     try {
-      const { data } = await api.post(`/api/workspaces/addUser/${workspaceId}`, {
+      const { data } = await api.post(`/workspaces/addUser/${workspaceId}`, {
         email: formData.email,
       });
       setMemberMessage(data.message || "User added to workspace.");

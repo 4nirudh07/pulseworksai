@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import UserForm from "./UserForm";
 import api from "../api";
 
-const API_URL = "/api/users";
+const API_URL = "/users";
 
 const User = () => {
   const [users, setUsers] = useState([]);

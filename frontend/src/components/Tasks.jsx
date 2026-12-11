@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import TaskForm from "./TaskForm";
-import api, { API_BASE_URL } from "../api";
+import api from "../api";
 
-const API_URL = `${API_BASE_URL}/api/tasks`;
+const API_URL = "/tasks";
 
 const normalizeStatus = (status = "") =>
   status.toLowerCase().replace(/[\s_-]/g, "");

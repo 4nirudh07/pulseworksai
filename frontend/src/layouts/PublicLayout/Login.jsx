@@ -1,9 +1,6 @@
 import { useState } from "react";
-import axios from "axios";
 import { Link, useLocation, useNavigate } from "react-router";
-import { API_BASE_URL } from "../../api";
-
-const API_URL = `${API_BASE_URL}/api/auth/login`;
+import api from "../../api";
 
 const Login = ({ onLogin }) => {
   const navigate = useNavigate();
@@ -21,7 +18,7 @@ const Login = ({ onLogin }) => {
 
     setIsSubmitting(true);
     try {
-      const { data } = await axios.post(API_URL, { email, password });
+      const { data } = await api.post("/auth/login", { email, password });
       if (!data.token) {
         setError("The server did not return a login token. Please try again.");
         return;
