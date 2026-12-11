@@ -27,7 +27,7 @@ const Signup = () => {
     setIsSubmitting(true);
 
     try {
-      await api.post("/auth/signup", {
+      await api.post("/auth/register", {
         name,
         email,
         password,
