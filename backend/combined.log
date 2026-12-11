@@ -13,3 +13,33 @@
   level: 'info',
   timestamp: '2026-12-08T05:10:06.823Z'
 }
+{
+  message: 'Starting Pulseworks AI SECE backend',
+  level: 'info',
+  timestamp: '2026-12-10T07:20:46.970Z'
+}
+{
+  message: 'MongoDB Connected',
+  level: 'info',
+  timestamp: '2026-12-10T07:20:47.015Z'
+}
+{
+  message: 'API running at http://localhost:3000',
+  level: 'info',
+  timestamp: '2026-12-10T07:20:47.022Z'
+}
+{
+  message: 'Starting Pulseworks AI SECE backend',
+  level: 'info',
+  timestamp: '2026-12-10T07:22:40.927Z'
+}
+{
+  message: 'MongoDB Connected',
+  level: 'info',
+  timestamp: '2026-12-10T07:22:40.964Z'
+}
+{
+  message: 'API running at http://localhost:3000',
+  level: 'info',
+  timestamp: '2026-12-10T07:22:40.968Z'
+}

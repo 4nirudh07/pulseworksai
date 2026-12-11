@@ -3,7 +3,7 @@ import Task from "../models/Task.js";
 const router = Router();
 router.get("/", async (req, res) => {
     try {
-        const tasks = await Task.find({ userId: req.user.id });
+        const tasks = await Task.find({ userId: req.user.userId });
         res.json(tasks);
     } catch (err) {
         res.status(400).json({ message: err.message });
@@ -13,7 +13,7 @@ router.get("/:id", async (req, res) => {
     try {
         const task = await Task.findOne({
             _id: req.params.id,
-            userId: req.user.id
+            userId: req.user.userId
         });
 
         if (!task) {
@@ -38,7 +38,7 @@ router.post("/", async (req, res) => {
             description,
             status,
             owner,
-            userId: req.user.id
+            userId: req.user.userId
         });
 
         console.log("Created task:", task);
@@ -57,7 +57,7 @@ router.put("/:id", async (req, res) => {
         const updatedTask = await Task.findOneAndUpdate(
             {
                 _id: req.params.id,
-                userId: req.user.id
+                userId: req.user.userId
             },
             {
                 $set: { title, description, status, owner }
@@ -84,7 +84,7 @@ router.delete("/:id", async (req, res) => {
 
         const deletedTask = await Task.findOneAndDelete({
             _id: req.params.id,
-            userId: req.user.id
+            userId: req.user.userId
         });
 
         if (!deletedTask) {
