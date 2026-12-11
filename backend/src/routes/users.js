@@ -2,22 +2,8 @@ import { Router } from "express";
 
 const router = Router();
 
-let users = [
-  {
-    id: 1,
-    username: "Bala",
-    email: "bala@gmail.com",
-    phonenumber: "6379293631",
-  },
-  {
-    id: 2,
-    username: "Dharun",
-    email: "dharun@gmail.com",
-    phonenumber: "1234567890",
-  },
-];
-
-let nextId = 3;
+let users = [];
+let nextId = 1;
 
 router.get("/", (req, res) => {
   res.json(users);
